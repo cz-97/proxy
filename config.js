@@ -44,7 +44,12 @@ function main(config) {
   const base_url = "https://raw.githubusercontent.com/cz-97/proxy/main/";
   const icon_url = `${base_url}icons/`;
   const rule_url = `${base_url}rules/`;
-
+  const multiply_select = [
+    "自动选择",
+    ...(百分之一.length > 0 ? ["0.01倍率"] : []),
+    ...(十分之一.length > 0 ? ["0.1倍率"] : []),
+    proxy_name,
+  ];
   config["proxy-groups"] = [
     {
       name: proxy_name,
@@ -73,14 +78,21 @@ function main(config) {
       icon: `${icon_url}fish.svg`,
     },
     {
+      name: "在线播放",
+      type: "select",
+      proxies: multiply_select,
+      icon: `${icon_url}online.svg`,
+    },
+    {
+      name: "下载",
+      type: "select",
+      proxies: multiply_select,
+      icon: `${icon_url}download.svg`,
+    },
+    {
       name: "纸飞机",
       type: "select",
-      proxies: [
-        "自动选择",
-        ...(百分之一.length > 0 ? ["0.01倍率"] : []),
-        ...(十分之一.length > 0 ? ["0.1倍率"] : []),
-        proxy_name,
-      ],
+      proxies: multiply_select,
       icon: `${icon_url}telegram.svg`,
     },
     {
@@ -134,14 +146,6 @@ function main(config) {
       : []),
   ];
   config["rule-providers"] = {
-    low_delay: {
-      behavior: "classical",
-      type: "http",
-      url: `${rule_url}low_delay.txt`,
-      format: "text",
-      interval: 86400,
-      path: "./low_delay.txt",
-    },
     no_hk: {
       behavior: "classical",
       type: "http",
@@ -157,6 +161,22 @@ function main(config) {
       format: "text",
       interval: 86400,
       path: "./no_jp.txt",
+    },
+    在线播放: {
+      behavior: "classical",
+      type: "http",
+      url: `${rule_url}online.txt`,
+      format: "text",
+      interval: 86400,
+      path: "./在线.txt",
+    },
+    下载: {
+      behavior: "classical",
+      type: "http",
+      url: `${rule_url}download.txt`,
+      format: "text",
+      interval: 86400,
+      path: "./下载.txt",
     },
     预代理: {
       behavior: "classical",
@@ -258,9 +278,10 @@ function main(config) {
     "GEOIP,CN,DIRECT",
     "RULE-SET,我的直连,DIRECT",
     `RULE-SET,纸飞机,纸飞机`,
-    "RULE-SET,low_delay,自动选择",
     "RULE-SET,no_hk,排除🇭🇰",
     "RULE-SET,no_jp,排除🇯🇵",
+    "RULE-SET,在线播放,在线播放",
+    "RULE-SET,下载,下载",
     `RULE-SET,我的代理,${proxy_name}`,
     `RULE-SET,远程代理,${proxy_name}`,
     `RULE-SET,非中国顶域,${proxy_name}`,
