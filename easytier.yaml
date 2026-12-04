@@ -112,16 +112,16 @@ rule-providers:
 
 rules:
   - RULE-SET,广告,REJECT
-  - RULE-SET,我的直连,proxy
-  - RULE-SET,预代理,proxy
+  - RULE-SET,我的直连,默认代理
+  - RULE-SET,预代理,默认代理
   - RULE-SET,远程直连,DIRECT
   - RULE-SET,私有域,DIRECT
   - RULE-SET,大陆IP,DIRECT
   - RULE-SET,局域网IP及保留IP,DIRECT
   - GEOIP,LAN,DIRECT
   - GEOIP,CN,DIRECT
-  - RULE-SET,纸飞机,proxy
-  - RULE-SET,我的代理,proxy
-  - RULE-SET,远程代理,proxy
-  - RULE-SET,非中国顶域,proxy
-  - MATCH,proxy
+  - RULE-SET,纸飞机,默认代理
+  - RULE-SET,我的代理,默认代理
+  - RULE-SET,远程代理,默认代理
+  - RULE-SET,非中国顶域,默认代理
+  - MATCH,漏网之鱼
