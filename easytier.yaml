@@ -5,16 +5,21 @@ mode: rule
 log-level: info
 
 proxies:
-  - name: UU端口映射
+  - name: EasyTierMini
     type: socks5
     server: 10.126.126.1
     port: 7890
 
 proxy-groups:
-  - name: proxy
+  - name: 默认代理
     type: select
     proxies:
-      - UU端口映射
+      - EasyTierMini
+  - name: 漏网之鱼
+    type: select
+    proxies:
+      - DIRECT
+      - 默认代理
 
 rule-providers:
   预代理:
