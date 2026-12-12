@@ -11,14 +11,13 @@ function main(config) {
 
   let proxies = [];
 
-  let sort = 1;
   for (let proxy of config["proxies"]) {
-    if (!/日本|japan|Tokyo/i.test(proxy.name) && /jp/i.test(proxy.server)) {
-      proxy.name = `日本${sort}号`;
-      sort = sort + 1;
+    const name = proxy.name;
+    
+    if (/台湾|Taiwan/i.test(name) || /tw/i.test(proxy.server)) {
+      continue
     }
 
-    const name = proxy.name;
     代理组.push(name);
 
     if (name.includes("0.1")) {
