@@ -13,9 +13,9 @@ function main(config) {
 
   for (let proxy of config["proxies"]) {
     const name = proxy.name;
-    
+
     if (/台湾|Taiwan/i.test(name) || /tw/i.test(proxy.server)) {
-      continue
+      continue;
     }
 
     代理组.push(name);
@@ -201,13 +201,6 @@ function main(config) {
       interval: 86400,
       path: "./我的直连.txt",
     },
-    广告: {
-      type: "http",
-      behavior: "classical",
-      url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.yaml",
-      path: "./ruleset/广告.yaml",
-      interval: 86400,
-    },
     非中国顶域: {
       type: "http",
       behavior: "domain",
@@ -266,7 +259,6 @@ function main(config) {
   };
 
   config["rules"] = [
-    "RULE-SET,广告,REJECT",
     "DOMAIN-KEYWORD,vdownload,anime1",
     `RULE-SET,预代理,${proxy_name}`,
     "RULE-SET,远程直连,DIRECT",
