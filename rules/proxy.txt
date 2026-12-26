@@ -22,3 +22,4 @@ DOMAIN-KEYWORD,porn
 DOMAIN,bad.news
 DOMAIN,dm1.xfdm.pro
 DOMAIN,cdn-msp.jmdanjonproxy.xyz
+DOMAIN-SUFFIX,baozimh.com
