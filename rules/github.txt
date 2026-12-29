@@ -1,0 +1,11 @@
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,github.blog
+DOMAIN-SUFFIX,githubstatus.com
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,githubeducation.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,git.io
