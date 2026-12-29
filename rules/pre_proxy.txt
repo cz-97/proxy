@@ -1,3 +1,4 @@
 DOMAIN,copilot.microsoft.com
 DOMAIN,c2rsetup.officeapps.live.com
 DOMAIN-SUFFIX,bgm.tv
+DOMAIN,raw.githubusercontent.com

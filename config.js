@@ -268,8 +268,6 @@ function main(config) {
 
   config["rules"] = [
     "DOMAIN-KEYWORD,vdownload,anime1",
-    "DOMAIN-KEYWORD,github,GitHub",
-    "DOMAIN-SUFFIX,ghcr.io,GitHub",
     `RULE-SET,预代理,${proxy_name}`,
     "RULE-SET,远程直连,DIRECT",
     "RULE-SET,私有域,DIRECT",
@@ -278,6 +276,8 @@ function main(config) {
     "GEOIP,LAN,DIRECT",
     "GEOIP,CN,DIRECT",
     "RULE-SET,我的直连,DIRECT",
+    "DOMAIN-KEYWORD,github,GitHub",
+    "DOMAIN-SUFFIX,ghcr.io,GitHub",
     `RULE-SET,纸飞机,纸飞机`,
     "RULE-SET,no_hk,排除🇭🇰",
     "RULE-SET,no_jp,排除🇯🇵",
