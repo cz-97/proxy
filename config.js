@@ -48,6 +48,7 @@ function main(config) {
     ...(百分之一.length > 0 ? ["0.01倍率"] : []),
     ...(十分之一.length > 0 ? ["0.1倍率"] : []),
     proxy_name,
+    "DIRECT",
   ];
   config["proxy-groups"] = [
     {
@@ -58,6 +59,7 @@ function main(config) {
         ...(十分之一.length > 0 ? ["0.1倍率"] : []),
         ...(百分之一.length > 0 ? ["0.01倍率"] : []),
         ...代理组,
+        "DIRECT",
       ],
       icon: `${icon_url}default.svg`,
     },
@@ -87,6 +89,12 @@ function main(config) {
       type: "select",
       proxies: multiply_select,
       icon: `${icon_url}download.svg`,
+    },
+    {
+      name: "GitHub",
+      type: "select",
+      proxies: multiply_select,
+      icon: `${icon_url}github.svg`,
     },
     {
       name: "纸飞机",
@@ -260,6 +268,8 @@ function main(config) {
 
   config["rules"] = [
     "DOMAIN-KEYWORD,vdownload,anime1",
+    "DOMAIN-KEYWORD,github,GitHub",
+    "DOMAIN-SUFFIX,ghcr.io,GitHub",
     `RULE-SET,预代理,${proxy_name}`,
     "RULE-SET,远程直连,DIRECT",
     "RULE-SET,私有域,DIRECT",
